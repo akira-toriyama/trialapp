@@ -1,4 +1,5 @@
 import CLIKit
+import Foundation
 
 /// trialapp's command line. CLIKit derives argument parsing, help, `--version`
 /// and every usage error from this one table (sill `docs/clikit.md`).
@@ -18,7 +19,8 @@ public enum TrialappCLI {
                 CLIKit.Domain(
                     "log", "the log file (never starts the app)",
                     verbs: [
-                        CLIKit.Verb("--path", "print the path of the log file", run: logPath)
+                        CLIKit.Verb("--path", "print the path of the log file", run: logPath),
+                        CLIKit.Verb("--folder", "print the folder of the log file", run: logFolder)
                     ])
             ],
             footer: """
@@ -33,5 +35,10 @@ public enum TrialappCLI {
     @MainActor
     static func logPath(_: CLIKit.Invocation) -> CLIKit.Outcome {
         .ok(log.path)
+    }
+
+    @MainActor
+    static func logFolder(_: CLIKit.Invocation) -> CLIKit.Outcome {
+        .ok((log.path as NSString).deletingLastPathComponent)
     }
 }

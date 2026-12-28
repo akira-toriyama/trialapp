@@ -1,0 +1,17 @@
+# SwiftPM
+.build/
+.swiftpm/
+# Package.resolved IS committed — the app pins `sill` by url + SemVer, so the
+# lockfile gives reproducible builds and lets dependabot bump it.
+*.xcodeproj/
+*.xcworkspace/
+
+# macOS
+.DS_Store
+*.swp
+
+# App bundles produced by local build scripts (AppIcon.icns IS committed)
+*.app/
+
+# Code signing (written by ./setup-signing-cert.sh)
+.signing-id

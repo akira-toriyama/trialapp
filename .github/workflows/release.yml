@@ -1,0 +1,54 @@
+name: Release
+
+# Thin caller of glyph's reusable rolling-DRAFT release. A push to main makes
+# `glyph release` compute the next version and the notes from the commits of
+# each merged pull request, and create or update a single DRAFT release. There
+# is no tag until you publish the draft. The logic and the binary that runs it
+# ship together from akira-toriyama/glyph at one concrete tag, never a moving
+# ref. This file supplies only the app's name and the install notes.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview only (no draft; just artifacts)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: read  # the walk reads GET /commits/{sha}/pulls and GET /pulls/{n}/commits
+
+jobs:
+  release:
+    # The template releases nothing. The condition names the repository and does
+    # not read `is_template`: with that setting off, the template would draft a
+    # release of its own.
+    if: github.repository != 'akira-toriyama/swift-template'
+    uses: akira-toriyama/glyph/.github/workflows/release.yml@v8.1.1
+    with:
+      app: Myapp
+      dry-run: ${{ github.event.inputs.dry_run == 'true' }}
+      install-notes: |
+        ## Install
+
+        **Homebrew (build from source):**
+
+        ```sh
+        brew install akira-toriyama/tap/myapp
+        open "$(brew --prefix)/opt/myapp/Myapp.app"
+        ```
+
+        **Prebuilt (`Myapp.zip` below):** the app is ad-hoc signed
+        (not notarized), so macOS quarantines it on download. After
+        unzipping into /Applications:
+
+        ```sh
+        xattr -dr com.apple.quarantine /Applications/Myapp.app
+        open /Applications/Myapp.app
+        ```

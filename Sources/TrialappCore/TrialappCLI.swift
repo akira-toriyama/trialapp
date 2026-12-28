@@ -1,4 +1,5 @@
 import CLIKit
+import Foundation
 
 /// trialapp's command line. CLIKit derives argument parsing, help, `--version`
 /// and every usage error from this one table (sill `docs/clikit.md`).
@@ -18,6 +19,9 @@ public enum TrialappCLI {
                 CLIKit.Domain(
                     "log", "the log file (never starts the app)",
                     verbs: [
+                        CLIKit.Verb("--folder", "print the folder of the log file") { _ in
+                            .ok((log.path as NSString).deletingLastPathComponent)
+                        },
                         CLIKit.Verb("--path", "print the path of the log file", run: logPath)
                     ])
             ],

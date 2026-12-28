@@ -36,6 +36,12 @@ import Testing
         #expect(out.stdout == "/tmp/trialapp.log\n")
     }
 
+    @Test func logFolderHoldsTheFile() throws {
+        let out = try #require(run(["log", "--folder"]))
+        #expect(out.exitCode == 0)
+        #expect(out.stdout == "/tmp\n")
+    }
+
     @Test(arguments: [
         ["--debug"], ["start"], ["log"], ["log", "--path", "--json"], ["--version", "log"]
     ])

@@ -1,17 +1,17 @@
 import CLIKit
 
-/// myapp's command line. CLIKit derives argument parsing, help, `--version`
+/// trialapp's command line. CLIKit derives argument parsing, help, `--version`
 /// and every usage error from this one table (sill `docs/clikit.md`).
 ///
-/// It is in MyappCore, not in the executable, so that a test can dispatch it
+/// It is in TrialappCore, not in the executable, so that a test can dispatch it
 /// without starting the app. The version is a parameter because the executable
 /// reads it from the bundle it runs in.
-public enum MyappCLI {
+public enum TrialappCLI {
 
     public static func grammar(version: String) -> CLIKit.Grammar {
         CLIKit.Grammar(
-            tool: "myapp", version: version,
-            summary: "Empty macOS app that does nothing yet",
+            tool: "trialapp", version: version,
+            summary: "Trial of the template that is archived after its first release",
             bare: "run the app",
             // CLIKit refuses a grammar without a command (sill v14.0.0).
             domains: [
@@ -23,10 +23,10 @@ public enum MyappCLI {
             ],
             footer: """
                 ENVIRONMENT
-                  MYAPP_DEBUG   when set, log debug lines too, and copy the log to stderr
+                  TRIALAPP_DEBUG   when set, log debug lines too, and copy the log to stderr
 
                 DOCS
-                  https://github.com/akira-toriyama/myapp
+                  https://github.com/akira-toriyama/trialapp
                 """)
     }
 

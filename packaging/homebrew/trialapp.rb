@@ -1,17 +1,17 @@
-# The source of this formula is packaging/homebrew/myapp.rb in
-# akira-toriyama/myapp. Edit that file, not Formula/myapp.rb in
-# akira-toriyama/homebrew-tap. At every published release of myapp, the
+# The source of this formula is packaging/homebrew/trialapp.rb in
+# akira-toriyama/trialapp. Edit that file, not Formula/trialapp.rb in
+# akira-toriyama/homebrew-tap. At every published release of trialapp, the
 # update-tap workflow copies the file from the release tag over the tap's
 # formula and fills in `url` and `sha256`, which hold placeholders in the
 # source. The workflow refuses to overwrite an edit made in the tap unless the
 # file at the release tag holds the same edit.
-class Myapp < Formula
-  desc "Empty macOS app that does nothing yet"
-  homepage "https://github.com/akira-toriyama/myapp"
-  url "https://github.com/akira-toriyama/myapp/archive/refs/tags/v0.0.0.tar.gz"
+class Trialapp < Formula
+  desc "Trial of the template that is archived after its first release"
+  homepage "https://github.com/akira-toriyama/trialapp"
+  url "https://github.com/akira-toriyama/trialapp/archive/refs/tags/v0.0.0.tar.gz"
   sha256 "0000000000000000000000000000000000000000000000000000000000000000"
   license "MIT"
-  head "https://github.com/akira-toriyama/myapp.git", branch: "main"
+  head "https://github.com/akira-toriyama/trialapp.git", branch: "main"
 
   # The floor in Package.swift. On an older macOS the formula would only fail
   # later, inside `swift build`. The build needs no Xcode: CommandLineTools has
@@ -20,7 +20,7 @@ class Myapp < Formula
 
   def install
     # A plist that holds only the version, for the linker to put into the
-    # binary. Started through a symlink, myapp does not find Myapp.app, and
+    # binary. Started through a symlink, trialapp does not find Trialapp.app, and
     # Bundle.main reads this plist.
     system "/usr/libexec/PlistBuddy", "-c",
            "Add :CFBundleShortVersionString string #{version}", buildpath/"version.plist"
@@ -31,11 +31,11 @@ class Myapp < Formula
            "-Xlinker", "-sectcreate", "-Xlinker", "__TEXT",
            "-Xlinker", "__info_plist", "-Xlinker", buildpath/"version.plist"
 
-    app = prefix/"Myapp.app"
+    app = prefix/"Trialapp.app"
     (app/"Contents/MacOS").mkpath
     (app/"Contents/Resources").mkpath
     cp "Info.plist", app/"Contents/Info.plist"
-    cp ".build/release/myapp", app/"Contents/MacOS/myapp"
+    cp ".build/release/trialapp", app/"Contents/MacOS/trialapp"
 
     # Info.plist's CFBundleIconFile = AppIcon.
     cp "AppIcon.icns", app/"Contents/Resources/AppIcon.icns" if File.exist?("AppIcon.icns")
@@ -54,22 +54,22 @@ class Myapp < Formula
   def caveats
     <<~EOS
       Launch:
-        open #{opt_prefix}/Myapp.app
+        open #{opt_prefix}/Trialapp.app
 
-      macOS quarantines the Myapp.zip of a GitHub release, which is ad-hoc
+      macOS quarantines the Trialapp.zip of a GitHub release, which is ad-hoc
       signed. If you use it instead, run this after unzipping into /Applications:
-        xattr -dr com.apple.quarantine /Applications/Myapp.app
+        xattr -dr com.apple.quarantine /Applications/Trialapp.app
     EOS
   end
 
   test do
-    # Started inside Myapp.app, myapp prints the version in the bundle's
+    # Started inside Trialapp.app, trialapp prints the version in the bundle's
     # Info.plist. Started through a symlink, it prints the version in the
     # binary's own plist; install makes no link under bin/, so the test makes
     # one. --version exits before the app starts.
-    myapp = prefix/"Myapp.app/Contents/MacOS/myapp"
-    assert_equal "myapp #{version}\n", shell_output("#{myapp} --version")
-    ln_s myapp, testpath/"myapp"
-    assert_equal "myapp #{version}\n", shell_output("#{testpath}/myapp --version")
+    trialapp = prefix/"Trialapp.app/Contents/MacOS/trialapp"
+    assert_equal "trialapp #{version}\n", shell_output("#{trialapp} --version")
+    ln_s trialapp, testpath/"trialapp"
+    assert_equal "trialapp #{version}\n", shell_output("#{testpath}/trialapp --version")
   end
 end

@@ -1,14 +1,14 @@
 import CLIKit
 import Testing
-@testable import MyappCore
+@testable import TrialappCore
 
-/// Every route of myapp's command line, dispatched without starting the app.
+/// Every route of trialapp's command line, dispatched without starting the app.
 /// The wording of usage errors and the layout of help are CLIKit's, and sill
 /// tests them.
-@Suite @MainActor struct MyappCLITests {
+@Suite @MainActor struct TrialappCLITests {
 
     private func run(_ argv: [String]) -> CLIKit.Outcome? {
-        CLIKit.dispatch(argv, MyappCLI.grammar(version: "9.9.9"))
+        CLIKit.dispatch(argv, TrialappCLI.grammar(version: "9.9.9"))
     }
 
     @Test func noArgumentRunsTheApp() {
@@ -19,7 +19,7 @@ import Testing
     func versionIsOneLine(_ argv: [String]) throws {
         let out = try #require(run(argv))
         #expect(out.exitCode == 0)
-        #expect(out.stdout == "myapp 9.9.9\n")
+        #expect(out.stdout == "trialapp 9.9.9\n")
         #expect(out.stderr == "")
     }
 
@@ -27,13 +27,13 @@ import Testing
     func helpListsTheCommand(_ argv: [String]) throws {
         let out = try #require(run(argv))
         #expect(out.exitCode == 0)
-        #expect(out.stdout.contains("myapp log --path"))
+        #expect(out.stdout.contains("trialapp log --path"))
     }
 
     @Test func logPathNamesTheFile() throws {
         let out = try #require(run(["log", "--path"]))
         #expect(out.exitCode == 0)
-        #expect(out.stdout == "/tmp/myapp.log\n")
+        #expect(out.stdout == "/tmp/trialapp.log\n")
     }
 
     @Test(arguments: [
@@ -43,6 +43,6 @@ import Testing
         let out = try #require(run(argv))
         #expect(out.exitCode == 2)
         #expect(out.stdout == "")
-        #expect(out.stderr.hasPrefix("myapp: "))
+        #expect(out.stderr.hasPrefix("trialapp: "))
     }
 }

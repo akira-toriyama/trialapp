@@ -1,6 +1,6 @@
 #!/bin/zsh
-# Build Myapp.app, stop the running instance and start the new one with
-# MYAPP_DEBUG on (debug lines in /tmp/myapp.log).
+# Build Trialapp.app, stop the running instance and start the new one with
+# TRIALAPP_DEBUG on (debug lines in /tmp/trialapp.log).
 #
 #   ./run.sh
 #
@@ -14,5 +14,5 @@ cd "$(dirname "$0")"
 sleep 0.3
 
 # `open` does not pass on the shell's environment.
-open ./Myapp.app --env MYAPP_DEBUG=1
-echo "Myapp.app launched (MYAPP_DEBUG on → /tmp/myapp.log). Stop: ./stop.sh"
+open ./Trialapp.app --env TRIALAPP_DEBUG=1
+echo "Trialapp.app launched (TRIALAPP_DEBUG on → /tmp/trialapp.log). Stop: ./stop.sh"

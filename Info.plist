@@ -4,11 +4,11 @@
 <plist version="1.0">
 <dict>
   <key>CFBundleIdentifier</key>
-  <string>com.myapp.app</string>
+  <string>com.trialapp.app</string>
   <key>CFBundleName</key>
-  <string>myapp</string>
+  <string>trialapp</string>
   <key>CFBundleExecutable</key>
-  <string>myapp</string>
+  <string>trialapp</string>
   <key>CFBundleIconFile</key>
   <string>AppIcon</string>
   <key>CFBundlePackageType</key>

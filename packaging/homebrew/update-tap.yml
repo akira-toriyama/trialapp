@@ -35,8 +35,8 @@ jobs:
   bump:
     uses: akira-toriyama/.github/.github/workflows/update-tap.yml@v2
     with:
-      formula: myapp
+      formula: trialapp
       tag: ${{ github.event.inputs.tag || '' }}
-      formula-source: packaging/homebrew/myapp.rb
+      formula-source: packaging/homebrew/trialapp.rb
     secrets:
       HOMEBREW_TAP_DEPLOY_KEY: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}

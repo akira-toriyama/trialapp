@@ -1,20 +1,20 @@
 import AppKit
 import CLIKit
-import MyappCore
+import TrialappCore
 
 @main
-enum MyappApp {
+enum TrialappApp {
     @MainActor
     static func main() {
         let argv = Array(CommandLine.arguments.dropFirst())
-        if let outcome = CLIKit.dispatch(argv, MyappCLI.grammar(version: version)) {
+        if let outcome = CLIKit.dispatch(argv, TrialappCLI.grammar(version: version)) {
             CLIKit.finish(outcome)
         }
 
         let app = NSApplication.shared
         app.setActivationPolicy(.accessory)
         // NSApplication holds its delegate weakly.
-        withExtendedLifetime(MyappDelegate()) { delegate in
+        withExtendedLifetime(TrialappDelegate()) { delegate in
             app.delegate = delegate
             app.run()
         }
@@ -29,8 +29,8 @@ enum MyappApp {
 }
 
 @MainActor
-final class MyappDelegate: NSObject, NSApplicationDelegate {
+final class TrialappDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ note: Notification) {
-        log.line("myapp up (verbose=\(log.debugEnabled))")
+        log.line("trialapp up (verbose=\(log.debugEnabled))")
     }
 }

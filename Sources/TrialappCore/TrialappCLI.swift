@@ -19,8 +19,10 @@ public enum TrialappCLI {
                 CLIKit.Domain(
                     "log", "the log file (never starts the app)",
                     verbs: [
-                        CLIKit.Verb("--path", "print the path of the log file", run: logPath),
-                        CLIKit.Verb("--folder", "print the folder of the log file", run: logFolder)
+                        CLIKit.Verb("--folder", "print the folder of the log file") { _ in
+                            .ok((log.path as NSString).deletingLastPathComponent)
+                        },
+                        CLIKit.Verb("--path", "print the path of the log file", run: logPath)
                     ])
             ],
             footer: """
@@ -35,10 +37,5 @@ public enum TrialappCLI {
     @MainActor
     static func logPath(_: CLIKit.Invocation) -> CLIKit.Outcome {
         .ok(log.path)
-    }
-
-    @MainActor
-    static func logFolder(_: CLIKit.Invocation) -> CLIKit.Outcome {
-        .ok((log.path as NSString).deletingLastPathComponent)
     }
 }
